@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['drive.google.com','i.pravatar.cc'], // Add your image source domains here
+    domains: ['drive.google.com', 'i.pravatar.cc'], // Add your image source domains here
   },
   webpack(config) {
     // Grab the existing rule that handles SVG imports
@@ -31,19 +31,22 @@ const nextConfig = {
     return config;
   },
 
-  // Adding domains for next/image
-  
-
   async rewrites() {
     return [
       {
         source: '/api/:path*',
         destination: 'https://sdofficial-r1zr.onrender.com/api/:path*', // Proxy to Express server
       },
+      {
+        source: '/billing',
+        destination: 'https://comfy-gumption-bd6cd5.netlify.app/index.html',
+      },
+      {
+        source: '/billing/:path*',
+        destination: 'https://comfy-gumption-bd6cd5.netlify.app/:path*',
+      },
     ];
   },
-
-  // ...other config
 };
 
 export default nextConfig;

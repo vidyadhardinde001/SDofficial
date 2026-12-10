@@ -39,11 +39,11 @@ const nextConfig = {
       },
       {
         source: '/billing',
-        destination: 'https://comfy-gumption-bd6cd5.netlify.app/index.html',
+        destination: 'https://siddhivinayak-billing.vercel.app/index.html',
       },
       {
         source: '/billing/:path*',
-        destination: 'https://comfy-gumption-bd6cd5.netlify.app/:path*',
+        destination: 'https://siddhivinayak-billing.vercel.app/:path*',
       },
     ];
   },

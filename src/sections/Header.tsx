@@ -3,7 +3,7 @@
 import logo from "@/assets/logo1.png";
 import Image from "next/image";
 import MenuIcon from "@/assets/icons8-menu-64.png";
-import CloseIcon from "@/assets/cross.png"; // Import the Close Icon
+import CloseIcon from "@/assets/cross.png";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -16,17 +16,16 @@ export const Header = () => {
   };
 
   useEffect(() => {
-    // Fetch the logo URL from the API
     const fetchLogo = async () => {
       try {
-        const response = await fetch("/api/content/aboutUsSection"); // Replace with your actual API endpoint
+        const response = await fetch("/api/content/aboutUsSection");
         const data = await response.json();
-        setLogoUrl(data.content.imageUrl); // Assuming `imageUrl` is the key for the image URL in the API response
+        setLogoUrl(data.content.imageUrl);
         console.log("error", data);
       } catch (error) {
         const response = await fetch(
           "https://script.googleusercontent.com/macros/echo?user_content_key=nlaUMw9FNa1EIqEuKLu-gjrPZTAxppG7Ziwc7GEhbdRwh2nOrIPC6-BfBnAo2DQlvyS35k0QYkWOAcylyFqhm0OPRqQO4bJym5_BxDlH2jW0nuo2oDemN9CCS2h10ox_1xSncGQajx_ryfhECjZEnPqMLSOjrwHZzK4mYvDdiHLGQJ-sHsTjH8OGIT8v3wDXNf-klVZLuzilP1FveXtpdQO_gPawdAHBn8CdIZfxHGG40252Hhbnptz9Jw9Md8uu&lib=MmfELZ3pWjpi07YwspSVeGEoLBlaE9kY8"
-        ); // Replace with your actual API endpoint
+        );
         const data = await response.json();
         setLogoUrl(data.content.imageUrl);
         console.error("Failed to fetch logo URL:", error);
@@ -70,7 +69,7 @@ export const Header = () => {
 
             {/* Desktop Navigation Links */}
             <nav
-              className={`hidden md:flex lg:gap-14 md:gap-8 text-black justify-center items-center bg-white px-4 py-2 rounded-full sm:w-[320px] md:w-[500px] lg:w-[700px] xl:w-[1200px] max-w-screen-md mx-auto`}
+              className={`hidden md:flex lg:gap-14 md:gap-8 text-black justify-center items-center bg-white px-4 py-2 rounded-full mx-auto`}
             >
               <Link
                 href="/"
@@ -108,6 +107,15 @@ export const Header = () => {
                 <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#ff9f6c] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out"></span>
               </Link>
             </nav>
+
+            {/* Right Side Office Link (Desktop) */}
+            <Link
+              href="https://www.siddhivinayakengineers.co.in/billing"
+              className="hidden md:inline-block relative group text-black hover:text-orange-400 font-semibold"
+            >
+              Office
+              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#ff9f6c] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out"></span>
+            </Link>
           </div>
         </div>
       </div>
@@ -163,6 +171,14 @@ export const Header = () => {
             onClick={() => setIsMenuOpen(false)}
           >
             About Us
+            <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#0074F5] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out"></span>
+          </Link>
+          <Link
+            href="https://www.siddhivinayakengineers.co.in/billing"
+            className="relative group text-lg py-2 font-semibold hover:text-orange-400"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Office
             <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#0074F5] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out"></span>
           </Link>
         </div>

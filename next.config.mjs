@@ -39,11 +39,11 @@ const nextConfig = {
       },
       {
         source: '/billing',
-        destination: 'https://siddhivinayak-billing.vercel.app/index.html',
+        destination: 'https://siddhivinayak-billing-qp8h.vercel.app/index.html',
       },
       {
         source: '/billing/:path*',
-        destination: 'https://siddhivinayak-billing.vercel.app/:path*',
+        destination: 'https://siddhivinayak-billing-qp8h.vercel.app/:path*',
       },
     ];
   },
